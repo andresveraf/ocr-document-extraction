@@ -1,0 +1,88 @@
+# Project Configuration
+project:
+  name: "OCR Document Extraction"
+  version: "1.0.0"
+  description: "Text extraction from Chilean ID cards using docTR"
+
+# Data Configuration
+data:
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  n_samples: 500
+  train_size: 400
+  validation_size: 50
+  test_size: 50
+  random_state: 42
+  ground_truth_path: "data/raw/ground_truth.json"
+
+# Model Configuration
+model:
+  algorithm: "docTR"
+  detection_arch: "db_resnet50"
+  recognition_arch: "crnn_vgg16_bn"
+  pretrained: true
+  target_metric: "field_accuracy"
+  target_value: 0.95
+
+# OCR Configuration
+ocr:
+  confidence_threshold: 0.5
+  min_box_area: 100
+  max_box_area: 100000
+  text_orientation: 0
+
+# Field Extraction Configuration
+fields:
+  - rut
+  - name
+  - nationality
+  - date_of_birth
+  - gender
+  - issue_date
+  - expiry_date
+
+# Document Generation Configuration
+document_generation:
+  image_width: 800
+  image_height: 500
+  background_color: "#F5F5DC"  # Beige color like real IDs
+  text_color: "#000000"
+  fonts:
+    - "Arial"
+    - "Times New Roman"
+    - "Courier New"
+  augmentation:
+    rotation_range: 5
+    blur_prob: 0.3
+    noise_prob: 0.2
+    brightness_range: 0.9
+    contrast_range: 0.9
+
+# Training Configuration
+training:
+  batch_size: 8
+  learning_rate: 0.001
+  epochs: 50
+  early_stopping_patience: 10
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  max_upload_size: 10485760  # 10MB
+
+# Dashboard Configuration
+dashboard:
+  host: "localhost"
+  port: 8501
+
+# Paths
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  notebooks_dir: "notebooks"
+  logs_dir: "logs"
+  src_dir: "src"
+  tests_dir: "tests"
+  docs_dir: "docs"
